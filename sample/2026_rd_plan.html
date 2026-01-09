@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知数平台 - 2026产品研发详细计划 (V2)</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-mme: #2563eb;
+            /* Blue */
+            --accent-dbrain: #0ea5e9;
+            /* Sky */
+            --border-color: #e2e8f0;
+            --row-bg-odd: #ffffff;
+            --row-bg-even: #f8fafc;
+            --header-bg: #eff6ff;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1400px;
+            /* Height auto to fit content, but min-height for slide feel */
+            min-height: 900px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Background Deco */
+        .bg-deco {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent-mme);
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            font-size: 1.0rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* R&D Grid Table */
+        .rd-grid {
+            display: grid;
+            grid-template-columns: 120px 1fr 1fr 1fr 1fr;
+            grid-auto-rows: auto;
+            gap: 2px;
+            /* For grid lines */
+            background: #e2e8f0;
+            /* Border color */
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        .rd-cell {
+            background: white;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Header Row */
+        .grid-header {
+            background: var(--header-bg);
+            font-weight: 800;
+            color: #1e3a8a;
+            text-align: center;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* Row Labels */
+        .row-label {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            writing-mode: vertical-lr;
+            /* Vertical text for compact label */
+            transform: rotate(180deg);
+            font-size: 1.1rem;
+            color: white;
+            padding: 0;
+        }
+
+        .label-mme {
+            background: var(--accent-mme);
+        }
+
+        .label-dbrain {
+            background: var(--accent-dbrain);
+        }
+
+        .label-goal {
+            background: #475569;
+            writing-mode: horizontal-tb;
+            transform: rotate(0);
+            padding: 10px;
+        }
+
+        /* Content Styles */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.4;
+        }
+
+        .bullet {
+            width: 5px;
+            height: 5px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        .f-title {
+            font-weight: 700;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        .f-desc {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Tags for Versions */
+        .version-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .tag-alpha {
+            background: #fef9c3;
+            color: #854d0e;
+            border: 1px solid #fde047;
+        }
+
+        .tag-beta {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .tag-release {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        /* Highlight specific cells */
+        .cell-highlight {
+            background: #f8fafc;
+        }
+
+        /* Goal/Milestone Row */
+        .goal-cell {
+            background: #f1f5f9;
+            font-size: 0.85rem;
+            color: #475569;
+            border-top: 2px solid #cbd5e1;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-deco"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>2026 产品研发详细计划 (V2)</h1>
+                <div class="subtitle">三流水线驱动 · 生态集成 · 工业化产线</div>
+            </div>
+            <div class="header-meta">
+                <strong>重点策略:</strong> 构建"三类流水线"<br>
+                实现"数据-知识-智能"闭环
+            </div>
+        </header>
+
+        <div class="rd-grid">
+            <!-- Header Row -->
+            <div class="grid-header" style="background:white; border:none;"></div> <!-- Empty corner -->
+            <div class="grid-header">Q1 奠基 (接入与解析)</div>
+            <div class="grid-header">Q2 攻坚 (融合与构建)</div>
+            <div class="grid-header">Q3 集成 (闭环/服务化)</div>
+            <div class="grid-header">Q4 沉淀 (生态与优化)</div>
+
+            <!-- MME Row -->
+            <div class="row-label label-mme">多模态数据引擎 (MME)</div>
+
+            <!-- Q1 MME -->
+            <div class="rd-cell">
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">统一接入</span><br><span class="f-desc">统一注册/轻量接入中心(P0-1)。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">第一类流水线</span><br><span class="f-desc">集成N8n，发布通用文档解析模板。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">核心节点库</span><br><span class="f-desc">文件读取、MinerU解析、清洗。</span></div>
+                </div>
+            </div>
+
+            <!-- Q2 MME -->
+            <div class="rd-cell cell-highlight">
+                <div class="version-tag tag-alpha">V1.0 Alpha 发布</div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">图像补齐</span><br><span class="f-desc">PaddleOCR集成，支持智能路由。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">第二类流水线 (构建)</span><br><span class="f-desc">自动触发构建，发布向量库构建模板。</span></div>
+                </div>
+            </div>
+
+            <!-- Q3 MME -->
+            <div class="rd-cell">
+                <div class="version-tag tag-release">V1.0 正式版 发布</div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">第三类流水线 (服务)</span><br><span class="f-desc">发布检索API节点，配置访问策略。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">本体驱动雏形</span><br><span class="f-desc">基于业务本体的实体抽取节点。</span></div>
+                </div>
+            </div>
+
+            <!-- Q4 MME -->
+            <div class="rd-cell cell-highlight">
+                <div class="version-tag tag-beta">V1.1 优化版</div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">自动化与治理</span><br><span class="f-desc">元数据自动提取，项目资产目录。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">高级预研</span><br><span class="f-desc">复杂表格解析、SVG技术预研。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-mme)"></div>
+                    <div><span class="f-title">模板沉淀</span><br><span class="f-desc">金融场景标准模板上架。</span></div>
+                </div>
+            </div>
+
+            <!-- D-Brain Row -->
+            <div class="row-label label-dbrain">认知智能引擎 (D-Brain)</div>
+
+            <!-- Q1 D-Brain -->
+            <div class="rd-cell">
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">服务化设计</span><br><span class="f-desc">核心能力(检索/会话)微服务拆分方案。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">基础优化</span><br><span class="f-desc">检索准确性专项优化。</span></div>
+                </div>
+            </div>
+
+            <!-- Q2 D-Brain -->
+            <div class="rd-cell cell-highlight">
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">服务化实施</span><br><span class="f-desc">发布增强版检索API (微服务)。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">切片管理</span><br><span class="f-desc">开发内容切片配置界面(P0-24)。</span></div>
+                </div>
+            </div>
+
+            <!-- Q3 D-Brain -->
+            <div class="rd-cell">
+                <div class="version-tag tag-release">V1.5 增强版 发布</div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">检索增强</span><br><span class="f-desc">对话过滤(时间/元数据)与拒答机制。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">产品化配置</span><br><span class="f-desc">智能体/应用模板配置，与MME深度集成。</span></div>
+                </div>
+            </div>
+
+            <!-- Q4 D-Brain -->
+            <div class="rd-cell cell-highlight">
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">运营支撑</span><br><span class="f-desc">简易线上评测与反馈收集(P0-25)。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">生态集成</span><br><span class="f-desc"><b>MCP发布能力</b>上线，连接生态。</span></div>
+                </div>
+                <div class="feature-item">
+                    <div class="bullet" style="background:var(--accent-dbrain)"></div>
+                    <div><span class="f-title">技术规划</span><br><span class="f-desc">2027图谱推理/复杂问答预研。</span></div>
+                </div>
+            </div>
+
+            <!-- Milestone Row -->
+            <div class="row-label label-goal">关键<br>交付</div>
+
+            <div class="goal-cell">
+                • 统一接入<br>• 第一类流水线(解析)<br>• 检索优化启动
+            </div>
+            <div class="goal-cell">
+                • <b>MME V1.0 Alpha</b><br>• 第二类流水线(构建)<br>• 增强检索API上线
+            </div>
+            <div class="goal-cell">
+                • <b>MME V1.0 正式版</b><br>• <b>D-Brain V1.5</b><br>• 第三类流水线(服务)
+            </div>
+            <div class="goal-cell">
+                • <b>MCP生态集成</b><br>• 金融模板上架<br>• 2027技术规划
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

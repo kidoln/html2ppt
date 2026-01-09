@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知数平台 - 三年战略路标规划 (V2.4 货物聚焦版)</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            /* Corporate Blue Palette */
+            --accent-mme: #2563eb;
+            /* Blue 600 */
+            --accent-dbrain: #0ea5e9;
+            /* Sky 500 */
+            --accent-assets: #0891b2;
+            /* Cyan 600 */
+            --color-ontology: #d946ef;
+            /* Fuchsia 500 - Highlighting Ontology Items */
+            --border-color: #cbd5e1;
+            --header-bg: #f1f5f9;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1400px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            /* Soft shadow */
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Background Deco */
+        .bg-deco {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: left;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-content h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: #0f172a;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.0rem;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Grid Layout */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: 140px repeat(5, 1fr);
+            /* Label + 5 time slots */
+            grid-template-rows: auto auto auto auto;
+            /* Header + 3 Tracks */
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Headers */
+        .year-header {
+            grid-row: 1;
+            text-align: center;
+            font-weight: 700;
+            color: #fff;
+            background: #2563eb;
+            /* Strong Blue Header */
+            padding: 10px 0;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .year-label {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .quarter-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* Track Labels */
+        .track-label {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            font-weight: 800;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+
+        .track-label span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        /* Track Colors */
+        .track-mme {
+            background: var(--accent-mme);
+        }
+
+        .track-dbrain {
+            background: var(--accent-dbrain);
+        }
+
+        .track-assets {
+            background: var(--accent-assets);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid transparent;
+            /* Colored left border */
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            min-height: 160px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            position: relative;
+        }
+
+        /* Version Tag in Card */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+        }
+
+        .version {
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        /* Lists */
+        .content-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .content-list li {
+            margin-bottom: 4px;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        .content-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+
+        /* Theme Variants */
+        .card.mme {
+            border-left-color: var(--accent-mme);
+        }
+
+        .card.mme .version {
+            color: var(--accent-mme);
+        }
+
+        .card.dbrain {
+            border-left-color: var(--accent-dbrain);
+        }
+
+        .card.dbrain .version {
+            color: var(--accent-dbrain);
+        }
+
+        .card.assets {
+            border-left-color: var(--accent-assets);
+        }
+
+        .card.assets .version {
+            color: var(--accent-assets);
+        }
+
+
+        /* Ontology Highlight Items */
+        .ontology-item {
+            color: #be185d;
+            /* Pink 700 */
+            font-weight: 600;
+            background: rgba(244, 114, 182, 0.1);
+            border-radius: 4px;
+            padding: 2px 4px;
+            margin-left: -4px;
+            /* Offset the padding */
+        }
+
+        .ontology-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            background: #be185d;
+            color: white;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-right: 4px;
+            vertical-align: middle;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-deco"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>产品路标规划 (2026-2028)</h1>
+                <div class="subtitle">箱子(能力引擎) + 货物(知识资产) 双轮驱动 - V2.4</div>
+            </div>
+            <div style="text-align:right; color:#94a3b8; font-size:0.9rem;">
+                <strong>核心战略:</strong> 筑基 · 强核 · 拓智 <br>
+                <span style="color:#be185d; font-size: 0.8em;">★ 聚焦行业知识资产沉淀</span>
+            </div>
+        </header>
+
+        <div class="roadmap-grid">
+            <!-- Time Headers -->
+            <div class="year-header" style="grid-column: 2;">
+                <div class="year-label">2026 (筑基)</div>
+                <div class="quarter-label">上半年 Q1 - Q2</div>
+            </div>
+            <div class="year-header" style="grid-column: 3;">
+                <div class="year-label">2026 (筑基)</div>
+                <div class="quarter-label">下半年 Q3 - Q4</div>
+            </div>
+            <div class="year-header" style="grid-column: 4;">
+                <div class="year-label">2027 (强核)</div>
+                <div class="quarter-label">上半年 Q1 - Q2</div>
+            </div>
+            <div class="year-header" style="grid-column: 5;">
+                <div class="year-label">2027 (强核)</div>
+                <div class="quarter-label">下半年 Q3 - Q4</div>
+            </div>
+            <div class="year-header" style="grid-column: 6;">
+                <div class="year-label">2028 (拓智)</div>
+                <div class="quarter-label">全年度</div>
+            </div>
+
+            <!-- Track 1: MME -->
+            <div class="track-label track-mme" style="grid-row: 2;">
+                多模态<br>数据引擎<br><span>MME "箱子"</span>
+            </div>
+
+            <!-- 2026 Q1-Q2 MME -->
+            <div class="card mme" style="grid-row: 2; grid-column: 2;">
+                <div class="card-header">
+                    <span class="version">V1.0 基础版</span>
+                    <span class="tag">Foundation</span>
+                </div>
+                <ul class="content-list">
+                    <li>数据源统一管理</li>
+                    <li>基础项目文件库管理</li>
+                </ul>
+            </div>
+
+            <!-- 2026 Q3-Q4 MME -->
+            <div class="card mme" style="grid-row: 2; grid-column: 3;">
+                <div class="card-header">
+                    <span class="version">V1.5 增强版</span>
+                    <span class="tag">Enhanced</span>
+                </div>
+                <ul class="content-list">
+                    <li>可视化流水线(监控/版本)</li>
+                    <li>OCR集成/图像增强</li>
+                    <li>首个场景闭环验证</li>
+                </ul>
+            </div>
+
+            <!-- 2027 Q1-Q2 MME -->
+            <div class="card mme" style="grid-row: 2; grid-column: 4;">
+                <div class="card-header">
+                    <span class="version">V2.0 专业版</span>
+                    <span class="tag">Pro</span>
+                </div>
+                <ul class="content-list">
+                    <li>攻克复杂表格/质量校验</li>
+                    <li class="ontology-item"><span class="ontology-label">本体</span>实体关系抽取/KG构建</li>
+                </ul>
+            </div>
+
+            <!-- 2027 Q3-Q4 MME -->
+            <div class="card mme" style="grid-row: 2; grid-column: 5;">
+                <div class="card-header">
+                    <span class="version">V2.x 迭代</span>
+                    <span class="tag">Iteration</span>
+                </div>
+                <ul class="content-list">
+                    <li>新增音频处理能力</li>
+                    <li class="ontology-item"><span class="ontology-label">本体</span>嵌入规则引擎</li>
+                </ul>
+            </div>
+
+            <!-- 2028 MME -->
+            <div class="card mme" style="grid-row: 2; grid-column: 6;">
+                <div class="card-header">
+                    <span class="version">V3.0 认知智能</span>
+                    <span class="tag">AI Native</span>
+                </div>
+                <ul class="content-list">
+                    <li class="ontology-item"><span class="ontology-label">本体</span>跨模态关联理解</li>
+                    <li>自动化知识发现</li>
+                </ul>
+            </div>
+
+
+            <!-- Track 2: D-Brain -->
+            <div class="track-label track-dbrain" style="grid-row: 3;">
+                认知<br>智能引擎<br><span>D-Brain "箱子"</span>
+            </div>
+
+            <!-- 2026 Q1-Q2 D-Brain -->
+            <div class="card dbrain" style="grid-row: 3; grid-column: 2;">
+                <div class="card-header">
+                    <span class="version">体验优化/底座</span>
+                    <span class="tag">Optimization</span>
+                </div>
+                <ul class="content-list">
+                    <li>智能体配置优化</li>
+                    <li>知识检索底座夯实</li>
+                </ul>
+            </div>
+
+            <!-- 2026 Q3-Q4 D-Brain -->
+            <div class="card dbrain" style="grid-row: 3; grid-column: 3;">
+                <div class="card-header">
+                    <span class="version">V2.0 应用编排</span>
+                    <span class="tag">Low Code</span>
+                </div>
+                <ul class="content-list">
+                    <li><strong>低代码智能应用编排器V1.0</strong></li>
+                    <li>多智能体/MCP服务治理</li>
+                </ul>
+            </div>
+
+            <!-- 2027 Q1-Q2 D-Brain -->
+            <div class="card dbrain" style="grid-row: 3; grid-column: 4;">
+                <div class="card-header">
+                    <span class="version">V3.0 金融专业</span>
+                    <span class="tag">Fin Pro</span>
+                </div>
+                <ul class="content-list">
+                    <li><strong>知识图谱交互与推理引擎</strong></li>
+                    <li>复杂任务编排/业务检索</li>
+                </ul>
+            </div>
+
+            <!-- 2027 Q3-Q4 D-Brain -->
+            <div class="card dbrain" style="grid-row: 3; grid-column: 5;">
+                <div class="card-header">
+                    <span class="version">V3.x 资产库</span>
+                    <span class="tag">Market</span>
+                </div>
+                <ul class="content-list">
+                    <li>金融场景资产库(内部市场)</li>
+                    <li>技能与模板共享机制</li>
+                </ul>
+            </div>
+
+            <!-- 2028 D-Brain -->
+            <div class="card dbrain" style="grid-row: 3; grid-column: 6;">
+                <div class="card-header">
+                    <span class="version">V4.0 决策中枢</span>
+                    <span class="tag">Decision</span>
+                </div>
+                <ul class="content-list">
+                    <li><strong>全生命周期管理平台</strong></li>
+                    <li>核心能力深度MCP服务化</li>
+                </ul>
+            </div>
+
+
+            <!-- Track 3: Knowledge Assets (Goods) -->
+            <div class="track-label track-assets" style="grid-row: 4;">
+                行业<br>知识资产<br><span>"货物" 核心沉淀</span>
+            </div>
+
+            <!-- 2026 Q1-Q2 Assets -->
+            <div class="card assets" style="grid-row: 4; grid-column: 2;">
+                <div class="card-header">
+                    <span class="version">本体与模板启动</span>
+                    <span class="tag">Design</span>
+                </div>
+                <ul class="content-list">
+                    <li class="ontology-item"><span class="ontology-label">本体</span>启动核心v0.5设计</li>
+                    <li>与首个标杆项目深度绑定</li>
+                </ul>
+            </div>
+
+            <!-- 2026 Q3-Q4 Assets -->
+            <div class="card assets" style="grid-row: 4; grid-column: 3;">
+                <div class="card-header">
+                    <span class="version">验证/首版货物</span>
+                    <span class="tag">Validate</span>
+                </div>
+                <ul class="content-list">
+                    <li class="ontology-item"><span class="ontology-label">本体</span>验证并迭代至v0.8</li>
+                    <li>首个流水线模板/规则包</li>
+                </ul>
+            </div>
+
+            <!-- 2027 Q1-Q2 Assets -->
+            <div class="card assets" style="grid-row: 4; grid-column: 4;">
+                <div class="card-header">
+                    <span class="version">"货物" 产品化</span>
+                    <span class="tag">Product V1.0</span>
+                </div>
+                <ul class="content-list">
+                    <li class="ontology-item"><span class="ontology-label">本体</span>v1.0/规则/核心模板</li>
+                    <li>首批可复用标准化资产包</li>
+                </ul>
+            </div>
+
+            <!-- 2027 Q3-Q4 Assets -->
+            <div class="card assets" style="grid-row: 4; grid-column: 5;">
+                <div class="card-header">
+                    <span class="version">"货物" 丰富化</span>
+                    <span class="tag">Enrich</span>
+                </div>
+                <ul class="content-list">
+                    <li>反洗钱/合规等多场景模板</li>
+                    <li class="ontology-item"><span class="ontology-label">本体</span>模型迭代至v1.5</li>
+                </ul>
+            </div>
+
+            <!-- 2028 Assets -->
+            <div class="card assets" style="grid-row: 4; grid-column: 6;">
+                <div class="card-header">
+                    <span class="version">体系化 V2.0</span>
+                    <span class="tag">System</span>
+                </div>
+                <ul class="content-list">
+                    <li>10+核心场景模板/技能库</li>
+                    <li class="ontology-item"><span class="ontology-label">本体</span>金融领域知识体系壁垒</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

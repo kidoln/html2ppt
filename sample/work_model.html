@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知数平台 - 前店后厂工作模式</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --front-store: #2563eb;
+            /* Blue */
+            --back-factory: #0284c7;
+            /* Sky */
+            --joint-color: #0d9488;
+            /* Teal */
+            --border-color: #cbd5e1;
+            --arrow-color: #94a3b8;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1400px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Background Deco */
+        .bg-deco {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.04) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--front-store);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.0rem;
+            margin-top: 8px;
+        }
+
+        /* The Cycle Diagram */
+        .cycle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            height: 380px;
+        }
+
+        .cycle-block {
+            flex: 1;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        .block-front {
+            background: #eff6ff;
+            border: 2px solid #dbeafe;
+        }
+
+        .block-back {
+            background: #f0f9ff;
+            border: 2px solid #e0f2fe;
+        }
+
+        .block-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .title-front {
+            color: var(--front-store);
+        }
+
+        .title-back {
+            color: var(--back-factory);
+        }
+
+        .item-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+            text-align: center;
+            font-weight: 600;
+            color: #334155;
+            position: relative;
+            border-left: 5px solid;
+        }
+
+        .front-card {
+            border-color: var(--front-store);
+        }
+
+        .back-card {
+            border-color: var(--back-factory);
+        }
+
+        /* Middle Arrows Area */
+        .interaction-zone {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .arrow-box {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .arrow-right::after {
+            content: "→";
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--arrow-color);
+        }
+
+        .arrow-left::before {
+            content: "←";
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--arrow-color);
+        }
+
+        /* Mechanisms Grid */
+        .mechanisms-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mech-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            border-top: 4px solid var(--joint-color);
+        }
+
+        .mech-title {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 1.0rem;
+        }
+
+        .mech-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-deco"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>"前店后厂"工作模式规划</h1>
+                <div class="subtitle">双环驱动 · 敏捷协同 · 价值闭环 —— 应对定制化与标准化的平衡之道</div>
+            </div>
+            <div style="text-align:right; font-size: 0.9rem; color: #64748b;">
+                <strong>核心理念:</strong> 以前店养后厂，以后厂赋前店
+            </div>
+        </header>
+
+        <!-- Main Cycle -->
+        <div class="cycle-container">
+
+            <!-- Front Store -->
+            <div class="cycle-block block-front">
+                <div class="block-title title-front">
+                    <span>🏪</span> 前店 (解决方案)
+                </div>
+                <div class="item-card front-card">
+                    A1. 市场/客户需求洞察
+                </div>
+                <div class="item-card front-card">
+                    A2. 解决方案设计与交付
+                </div>
+                <div class="item-card front-card" style="border-style: dashed;">
+                    A3. "货物"雏形孵化 (本体/模板)
+                </div>
+                <div style="text-align:center; margin-top:auto; font-size:0.9rem; color:#2563eb;">
+                    🎯 价值实现与反馈
+                </div>
+            </div>
+
+            <!-- Interaction Zone -->
+            <div class="interaction-zone">
+                <div class="arrow-box arrow-right">
+                    共性需求漏斗
+                </div>
+                <div class="arrow-box arrow-right">
+                    联合孵化申请
+                </div>
+                <div class="arrow-box arrow-left">
+                    产品/CBB赋能
+                </div>
+                <div class="arrow-box arrow-left">
+                    工具/方法论支撑
+                </div>
+            </div>
+
+            <!-- Back Factory -->
+            <div class="cycle-block block-back">
+                <div class="block-title title-back">
+                    <span>🏭</span> 后厂 (产研核心)
+                </div>
+                <div class="item-card back-card">
+                    B1. 标准化产品 (MME/D-Brain)
+                </div>
+                <div class="item-card back-card">
+                    B2. CBB组件与开发工具
+                </div>
+                <div class="item-card back-card" style="background:#f1f5f9; color:#94a3b8;">
+                    B3. "黑盒化"执行包 (远期)
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Four Mechanisms -->
+        <h3
+            style="color:#334155; margin-bottom:15px; font-size:1.1rem; border-left:4px solid var(--joint-color); padding-left:10px;">
+            四大核心协同机制</h3>
+        <div class="mechanisms-grid">
+            <div class="mech-card">
+                <div class="mech-title">1. 需求漏斗机制</div>
+                <div class="mech-desc">前店填写标准化需求卡片 -> 双周协同会评审 -> 确保30%资源响应一线共性需求。</div>
+            </div>
+            <div class="mech-card">
+                <div class="mech-title">2. "货物"联合孵化</div>
+                <div class="mech-desc">项目驱动 -> 业务专家+研发结对开发 -> 货物评审会沉淀资产。</div>
+            </div>
+            <div class="mech-card">
+                <div class="mech-title">3. 能力赋能共享</div>
+                <div class="mech-desc">提供快速启动包/配置工具；定期案例复盘会；后厂嵌入前店轮岗。</div>
+            </div>
+            <div class="mech-card">
+                <div class="mech-title">4. 交付方法论共建</div>
+                <div class="mech-desc">产出《交付实施白皮书》：本体建模方法、选型指南、资产沉淀标准。</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

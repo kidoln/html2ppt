@@ -1,0 +1,15 @@
+[project]
+name = "convert-ppt"
+version = "0.2.0"
+description = "HTML to PPTX converter with hybrid rendering support"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "lxml>=6.0.2",
+    "python-pptx>=1.0.2",
+    "playwright>=1.40.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+html2ppt-install-browsers = "html2pptx.hybrid.install:main"

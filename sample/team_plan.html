@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知数平台 - 团队发展规划</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-blue: #2563eb;
+            --accent-sky: #0ea5e9;
+            --accent-cyan: #0891b2;
+            --border-color: #cbd5e1;
+            --timeline-line: #e2e8f0;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1400px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Background Deco */
+        .bg-deco {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.04) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.0rem;
+            margin-top: 8px;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50px;
+            right: 50px;
+            height: 4px;
+            background: var(--timeline-line);
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+
+        .milestone {
+            background: white;
+            border: 2px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 15px 30px;
+            text-align: center;
+            width: 280px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .milestone-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+        }
+
+        .milestone-title {
+            font-weight: 700;
+            margin-top: 5px;
+            color: var(--text-primary);
+        }
+
+        .milestone-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Teams Grid */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-column {
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .team-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 2px solid;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-back {
+            border-color: var(--accent-sky);
+            color: #0284c7;
+        }
+
+        .header-front {
+            border-color: var(--accent-blue);
+            color: #1d4ed8;
+        }
+
+        .header-joint {
+            border-color: var(--accent-cyan);
+            color: #0e7490;
+        }
+
+        .role-card {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        .role-card.back {
+            border-color: var(--accent-sky);
+        }
+
+        .role-card.front {
+            border-color: var(--accent-blue);
+        }
+
+        .role-card.joint {
+            border-color: var(--accent-cyan);
+        }
+
+        .role-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .role-tag {
+            font-size: 0.7rem;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #64748b;
+        }
+
+        .role-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .collab-mode {
+            margin-top: 30px;
+            background: #f0f9ff;
+            border: 1px dashed var(--accent-sky);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-deco"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>团队发展规划 (2026-2028)</h1>
+                <div class="subtitle">先孵化 · 后拉齐 · 分层建设 —— 从"支撑项目"向"打造平台"演进</div>
+            </div>
+            <div style="text-align:right; font-size: 0.9rem; color: #64748b;">
+                <strong>核心策略:</strong> 务实孵化，敏捷演进
+            </div>
+        </header>
+
+        <!-- Timeline -->
+        <div class="timeline-section">
+            <div class="milestone">
+                <div class="milestone-year">2026</div>
+                <div class="milestone-title">孵化验证年</div>
+                <div class="milestone-desc">组建双核骨干，解决方案先遣队启动，"前店"牵引需求</div>
+            </div>
+            <div class="milestone">
+                <div class="milestone-year">2027</div>
+                <div class="milestone-title">产品成型年</div>
+                <div class="milestone-desc">双核扩充，资产中心化，启动架构专项，方法论成形</div>
+            </div>
+            <div class="milestone">
+                <div class="milestone-year">2028</div>
+                <div class="milestone-title">生态扩张年</div>
+                <div class="milestone-desc">产品矩阵扩展，交付生态赋能，知识资产独立单元</div>
+            </div>
+        </div>
+
+        <!-- Teams Grid -->
+        <div class="teams-grid">
+
+            <!-- Column 1: Back Factory -->
+            <div class="team-column">
+                <div class="team-header header-back">
+                    <span>🏭</span> 产研核心团队 ("后厂")
+                </div>
+                <div class="role-card back">
+                    <div class="role-title">多模态数据引擎组 <span class="role-tag">3-4人</span></div>
+                    <div class="role-desc">专注MME基础版孵化（数据源、流水线、解析）。</div>
+                </div>
+                <div class="role-card back">
+                    <div class="role-title">认知智能引擎组 <span class="role-tag">3-4人</span></div>
+                    <div class="role-desc">专注D-Brain智能体框架、编排器与知识检索优化。</div>
+                </div>
+                <div class="role-desc" style="font-size:0.8rem; color:#94a3b8; font-style:italic; margin-top:8px;">
+                    *初期轻装上阵，定期对齐技术，识别潜在CBB。
+                </div>
+            </div>
+
+            <!-- Column 2: Front Store -->
+            <div class="team-column">
+                <div class="team-header header-front">
+                    <span>🏪</span> 解决方案纵队 ("前店")
+                </div>
+                <div class="role-card front">
+                    <div class="role-title">解决方案架构师 <span class="role-tag">核心</span></div>
+                    <div class="role-desc">主导售前方案，包装可演示的整体解决方案。</div>
+                </div>
+                <div class="role-card front">
+                    <div class="role-title">业务专家 / BA</div>
+                    <div class="role-desc">梳理通用场景，设计首个领域本体草案。</div>
+                </div>
+                <div class="role-card front">
+                    <div class="role-title">交付技术专家</div>
+                    <div class="role-desc">搭建MVP环境，实现"原型级"定制演示。</div>
+                </div>
+            </div>
+
+            <!-- Column 3: Joint/Assets -->
+            <div class="team-column">
+                <div class="team-header header-joint">
+                    <span>📦</span> 行业知识资产小组
+                </div>
+                <div class="role-card joint">
+                    <div class="role-title">交付专家牵头 <span class="role-tag">虚拟团队</span></div>
+                    <div class="role-desc">从2026 Q2-Q3启动，由资深交付专家组建。</div>
+                </div>
+                <div class="role-card joint">
+                    <div class="role-title">核心职责</div>
+                    <div class="role-desc">
+                        1. 盘点历史通用模型与规则。<br>
+                        2. 设计首个金融核心本体(v0.5)。<br>
+                        3. 预研业务流水线模板。
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="collab-mode">
+            🤝 协同模式：以项目实践为牵引，产研与交付紧密联动，共同孵化与验证。
+        </div>
+
+    </div>
+
+</body>
+
+</html>

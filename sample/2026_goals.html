@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知数平台 - 2026年度规划目标 (V2)</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --accent-blue: #2563eb;
+            /* Product */
+            --accent-green: #059669;
+            /* Commercial */
+            --accent-purple: #9333ea;
+            /* Assets */
+            --accent-orange: #ea580c;
+            /* Team */
+            --border-color: #e2e8f0;
+            --card-bg: #f8fafc;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1400px;
+            height: 900px;
+            /* Fixed height for consistent slide aspect */
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Background Deco */
+        .bg-deco {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.0rem;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Matrix Grid */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 24px;
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .matrix-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            border-top: 5px solid;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-product {
+            border-color: var(--accent-blue);
+        }
+
+        .card-commercial {
+            border-color: var(--accent-green);
+        }
+
+        .card-assets {
+            border-color: var(--accent-purple);
+        }
+
+        .card-team {
+            border-color: var(--accent-orange);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .list-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .bullet {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .card-product .bullet {
+            background: var(--accent-blue);
+        }
+
+        .card-commercial .bullet {
+            background: var(--accent-green);
+        }
+
+        .card-assets .bullet {
+            background: var(--accent-purple);
+        }
+
+        .card-team .bullet {
+            background: var(--accent-orange);
+        }
+
+        .item-content {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .sub-text {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Center Badge */
+        .center-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            font-weight: 800;
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            border: 2px solid var(--accent-blue);
+            z-index: 2;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-deco"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>2026年度规划目标 (V2)</h1>
+                <div class="subtitle">筑基拓能 · 闭环验证</div>
+            </div>
+            <div class="header-meta">
+                <strong>战略定位:</strong> 奠基之年<br>
+                构建"数据-知识-智能"全链路闭环
+            </div>
+        </header>
+
+        <div class="center-badge">2026 核心战略目标</div>
+
+        <div class="matrix-grid">
+
+            <!-- 1. Product & Platform -->
+            <div class="matrix-card card-product">
+                <div class="card-header">
+                    <span class="card-icon">🚀</span>
+                    <span class="card-title">产品与平台目标：构建工业化知识生产线</span>
+                </div>
+                <div class="list-group">
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">多模态数据引擎 MME V1.0</span>
+                            <span class="sub-text">上线以"三类流水线"(解析/构建/服务化)为核心的可视化编排工厂。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">认知智能引擎 D-Brain V1.5</span>
+                            <span class="sub-text">提供标准化API；显著提升检索精准度、过滤与拒答能力。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">端到端场景验证</span>
+                            <span class="sub-text">跑通"非结构化文档 → 向量/图谱 → 智能问答/报告"完整闭环。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">技术底座与本体雏形</span>
+                            <span class="sub-text">集成MinerU/BGE等模型；实现首个基于金融本体的实体抽取。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Commercial & Verification -->
+            <div class="matrix-card card-commercial">
+                <div class="card-header">
+                    <span class="card-icon">💼</span>
+                    <span class="card-title">商业与验证目标：从方案到收入</span>
+                </div>
+                <div class="list-group">
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">价值验证与创收 (2-3个标杆)</span>
+                            <span class="sub-text">交付头部客户POC或首单，实现基于核心模块的商业化收入。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">解决方案产品化</span>
+                            <span class="sub-text">形成以"三类流水线"为核心的方案包，产出《解决方案白皮书》V1.0。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. IP & Assets -->
+            <div class="matrix-card card-assets">
+                <div class="card-header">
+                    <span class="card-icon">💎</span>
+                    <span class="card-title">资产沉淀目标：构筑长期壁垒</span>
+                </div>
+                <div class="list-group">
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">专利布局启动 (2项+)</span>
+                            <span class="sub-text">围绕"认知化流水线处理"、"智能体分级检索"等提交发明专利。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">行业知识结构化</span>
+                            <span class="sub-text">完成首个金融领域核心本体 (如"对公信贷") V0.8设计与验证。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">模板资产沉淀</span>
+                            <span class="sub-text">形成2-3个可复用的"业务流水线模板"或"智能体应用配置模板"。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Team & Ability -->
+            <div class="matrix-card card-team">
+                <div class="card-header">
+                    <span class="card-icon">👥</span>
+                    <span class="card-title">团队与生态目标：固化模式，探索连接</span>
+                </div>
+                <div class="list-group">
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">协同模式固化</span>
+                            <span class="sub-text">产研交付高效协同，产出《交付实施方法论V1.0》。</span>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="bullet"></div>
+                        <div class="item-content">
+                            <span class="highlight">生态连接探索</span>
+                            <span class="sub-text">完成产品与MCP (Model Context Protocol) 协议集成验证。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
